@@ -11,9 +11,10 @@ function loadCollapsed(key: string): Set<string> {
  * Renders tasks under collapsible group headers, in group order; ungrouped tasks go last.
  * With `emptyText`, groups with no tasks still show (with that text) instead of being hidden.
  * With `onReorder`, tasks can be held and dragged to reorder them within their group.
+ * With `isComplete`, a group whose tasks all pass it gets a blue outline.
  */
-export function GroupedList({ data, tasks, storageKey, emptyText, onReorder, children }: {
-  data: AppData; tasks: Task[]; storageKey: string; emptyText?: string;
+export function GroupedList({ data, tasks, storageKey, emptyText, onReorder, isComplete, children }: {
+  data: AppData; tasks: Task[]; storageKey: string; emptyText?: string; isComplete?: (t: Task) => boolean;
   onReorder?: (section: Task[], from: number, to: number) => void; children: (t: Task) => ReactNode;
 }) {
   const [collapsed, setCollapsed] = useState(() => loadCollapsed(storageKey));
@@ -36,8 +37,9 @@ export function GroupedList({ data, tasks, storageKey, emptyText, onReorder, chi
     <>
       {sections.map((s) => {
         const open = !collapsed.has(s.id);
+        const complete = !!isComplete && s.items.length > 0 && s.items.every(isComplete);
         return (
-          <section key={s.id} className={onlyUngrouped ? 'group' : `group group-box glass ${open ? 'open' : ''}`}>
+          <section key={s.id} className={onlyUngrouped ? 'group' : `group group-box glass ${open ? 'open' : ''} ${complete ? 'complete' : ''}`}>
             {!onlyUngrouped && (
               <button className="group-header" onClick={() => toggle(s.id)} aria-expanded={open} aria-label={`${s.name}, ${s.items.length} ${s.items.length === 1 ? 'task' : 'tasks'}`}>
                 <span className="count">{s.items.length}</span>

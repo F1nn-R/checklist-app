@@ -36,6 +36,7 @@ export default function Today() {
       )}
 
       <GroupedList data={data} tasks={due} storageKey="today" emptyText="Nothing today"
+        isComplete={(t) => isDone(data, t, today)}
         onReorder={(section, from, to) => reorderInGroup(data, section, from, to)}>
         {(t) => <TaskRow key={t.id} task={t} data={data} date={today} today={today} />}
       </GroupedList>

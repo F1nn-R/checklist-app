@@ -199,6 +199,8 @@ a { color: var(--accent); }
 .group { margin-bottom: 18px; }
 .group-box { border-radius: calc(var(--radius) + 6px); padding: 4px 8px; }
 .group-box.open { padding-bottom: 8px; }
+/* Home page: every task in the group ticked. Same blue as the + button. */
+.group-box.complete { border-color: var(--progress); transition: border-color 0.2s ease; }
 .group-box .group-header { padding: 8px 4px 8px 6px; }
 .group-box .group-empty { margin: 0 6px 6px; }
 .group-header {
